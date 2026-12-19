@@ -1,0 +1,4 @@
+ -mnode_modules
+dist
+.DS_Store
+*.local
