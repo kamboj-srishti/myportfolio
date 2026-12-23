@@ -1,31 +1,56 @@
-import { useState } from 'react';
-import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from '../common/Icons';
+import { useEffect, useState } from 'react';
+import { scrollToSection } from '../../utils/scrollToSection';
+import { CloseIcon, GithubIcon, LinkedinIcon, MenuIcon } from '../common/Icons';
 import styles from './Navbar.module.css';
 
 const NAV_ITEMS = [
-  { id: 'hero', label: 'Overview' },
+  { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
 
-export function Navbar({ ownerName, activeSection, theme, onToggleTheme }) {
+export function Navbar({ owner, activeSection, onOpenCertifications }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleNavClick = () => {
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
+
+  const handleNavClick = (id) => {
     setMenuOpen(false);
+    scrollToSection(id);
+  };
+
+  const handleCertificationsClick = () => {
+    setMenuOpen(false);
+    onOpenCertifications();
   };
 
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <a href="#hero" className={styles.brand} aria-label={`${ownerName} — Home`}>
-          <span className={styles.brandMark} aria-hidden="true">
-            &lt;/&gt;
-          </span>
-          <span className={styles.brandText}>{ownerName}</span>
-        </a>
+        <button
+          type="button"
+          className={styles.brand}
+          aria-label={`${owner.name} — Home`}
+          onClick={() => handleNavClick('about')}
+        >
+          <span className={styles.bracket}>&lt;</span>
+          <span className={styles.brandText}>{owner.brandLeft}</span>
+          <span className={styles.bracket}>/</span>
+          <span className={styles.brandText}>{owner.brandRight}</span>
+          <span className={styles.bracket}>&gt;</span>
+        </button>
 
         <nav
           id="primary-navigation"
@@ -37,34 +62,52 @@ export function Navbar({ ownerName, activeSection, theme, onToggleTheme }) {
               const isActive = activeSection === item.id;
               return (
                 <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
+                  <button
+                    type="button"
                     className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={handleNavClick}
+                    onClick={() => handleNavClick(item.id)}
                   >
                     {item.label}
-                  </a>
+                  </button>
                 </li>
               );
             })}
+            <li>
+              <button
+                type="button"
+                className={styles.navLink}
+                onClick={handleCertificationsClick}
+              >
+                Certifications
+              </button>
+            </li>
           </ul>
         </nav>
 
         <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.iconBtn}
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          <a
+            href={owner.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.socialLink}
+            aria-label="GitHub profile"
           >
-            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-          </button>
+            <GithubIcon />
+          </a>
+          <a
+            href={owner.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.socialLink}
+            aria-label="LinkedIn profile"
+          >
+            <LinkedinIcon />
+          </a>
 
           <button
             type="button"
-            className={`${styles.iconBtn} ${styles.menuBtn}`}
+            className={styles.menuBtn}
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"

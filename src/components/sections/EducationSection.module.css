@@ -1,0 +1,111 @@
+.timeline {
+  position: relative;
+  max-width: 920px;
+  margin-inline: auto;
+  padding-left: var(--space-10);
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  width: 3px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-full);
+}
+
+.entry {
+  position: relative;
+  margin-bottom: var(--space-8);
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.node {
+  position: absolute;
+  top: 28px;
+  left: -36px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 12px rgba(130, 69, 236, 0.8);
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-8);
+  box-shadow: var(--glow-card);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.card:hover {
+  transform: scale(1.015);
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.degree {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.institution {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-1);
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.grade {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.description {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: var(--space-8);
+  }
+
+  .timeline::before {
+    left: 10px;
+  }
+
+  .node {
+    left: -30px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .card {
+    padding: var(--space-5);
+  }
+}

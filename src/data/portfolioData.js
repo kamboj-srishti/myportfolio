@@ -1,120 +1,43 @@
 export const portfolioData = {
   owner: {
     name: 'Srishti',
+    brandLeft: 'Srishti',
+    brandRight: 'Kamboj',
     role: 'Frontend Software Engineer',
     company: 'Open Access Technology Inc (OATI)',
     location: 'Mohali, Punjab',
     phone: '+91-9518290349',
     email: 'srishtikamboj1602@gmail.com',
-    linkedin: 'https://www.linkedin.com',
-    github: 'https://github.com',
+    linkedin: 'https://www.linkedin.com/in/srishtikamboj',
+    github: 'https://github.com/kamboj-srishti',
+    photoUrl: '/images/profile.jpeg',
+    photoAlt: 'Srishti — Frontend Software Engineer',
+    typingRoles: [
+      'Frontend Developer',
+      'React.js Engineer',
+      'UI Architect',
+    ],
     availability: 'Frontend Engineer @ OATI · Mar. 2023 – Present',
-    headline:
-      'Crafting fast, accessible, and resilient React.js interfaces with semantic HTML5 and modern CSS3.',
     summary:
-      'I build production enterprise web applications with a focus on clean component architecture, predictable client state, responsive CSS Grid/Flexbox layouts, and measurable runtime performance.',
+      'I am a Frontend Software Engineer with 3+ years of experience building production enterprise web applications at Open Access Technology Inc (OATI). I specialize in React.js, semantic HTML5, modern CSS3 architecture, predictable client-side state, and measurable runtime performance.',
   },
 
-  impactMetrics: [
+  skillGroups: [
     {
-      value: '20%',
-      label: 'Faster Page Loads',
-      detail: 'Code-splitting, memoization & lean DOM rendering',
+      title: 'Frontend Core',
+      items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'JSX', 'Responsive Design', 'CSS Modules'],
     },
     {
-      value: '30%',
-      label: 'Search UX Accuracy',
-      detail: 'Debounced filtering & responsive result states',
+      title: 'React & State',
+      items: ['React.js', 'Custom Hooks', 'Context API', 'Component Composition', 'State Sync', 'Client Caching'],
     },
     {
-      value: '85%',
-      label: 'UI Test Coverage',
-      detail: '40% fewer regressions with component testing',
+      title: 'UI Engineering',
+      items: ['CSS Grid & Flexbox', 'WCAG Accessibility', 'ARIA Patterns', 'HTML5 Validation', 'CSS Custom Properties', 'Fluid Typography'],
     },
     {
-      value: '25%',
-      label: 'State Sync Speedup',
-      detail: 'Normalized client state & optimistic UI flows',
-    },
-  ],
-
-  frontendPillars: [
-    {
-      title: 'Semantic HTML5 & Accessibility',
-      description:
-        'Landmark structure, keyboard-navigable widgets, ARIA dialog/tablist patterns, and WCAG-conscious contrast.',
-      code: '<main aria-label="Portfolio">',
-    },
-    {
-      title: 'Pure CSS3 Design Systems',
-      description:
-        'CSS Custom Properties, CSS Modules, fluid clamp() typography, Grid/Flexbox layouts, and zero-runtime theming.',
-      code: 'grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))',
-    },
-    {
-      title: 'React.js Architecture',
-      description:
-        'Composable hooks, predictable state flows, clean separation of presentation and logic, and smooth UI transitions.',
-      code: 'const activeId = useScrollSpy(sections)',
-    },
-  ],
-
-  skillCategories: ['All', 'HTML & CSS', 'JavaScript & React', 'UI Engineering'],
-
-  skills: [
-    {
-      name: 'HTML5',
-      category: 'HTML & CSS',
-      level: 96,
-      note: 'Semantic landmarks, forms, native validation, WCAG a11y',
-    },
-    {
-      name: 'CSS3',
-      category: 'HTML & CSS',
-      level: 94,
-      note: 'Grid, Flexbox, Custom Properties, CSS Modules, animations',
-    },
-    {
-      name: 'Responsive Design',
-      category: 'HTML & CSS',
-      level: 94,
-      note: 'Mobile-first fluid layouts, clamp(), media & container queries',
-    },
-    {
-      name: 'React.js',
-      category: 'JavaScript & React',
-      level: 95,
-      note: 'Hooks, composition patterns, custom hooks, performance tuning',
-    },
-    {
-      name: 'JavaScript (ES6+)',
-      category: 'JavaScript & React',
-      level: 95,
-      note: 'Closures, async/await, DOM APIs, Map/Set, modules',
-    },
-    {
-      name: 'JSX',
-      category: 'JavaScript & React',
-      level: 96,
-      note: 'Declarative UI composition, conditional & list rendering',
-    },
-    {
-      name: 'Component Architecture',
-      category: 'UI Engineering',
-      level: 93,
-      note: 'Reusable primitives, controlled/uncontrolled patterns, isolation',
-    },
-    {
-      name: 'State & Data Flow',
-      category: 'UI Engineering',
-      level: 92,
-      note: 'Predictable UI state, caching, debounced search & filtering',
-    },
-    {
-      name: 'Web Performance & Testing',
-      category: 'UI Engineering',
-      level: 90,
-      note: 'IntersectionObserver, lazy rendering, 85% UI test coverage',
+      title: 'Performance & Quality',
+      items: ['Code Splitting', 'Memoization', 'IntersectionObserver', 'Unit & Integration Testing', 'Debounced Search', 'Git & Vite'],
     },
   ],
 
@@ -212,22 +135,40 @@ export const portfolioData = {
       role: 'Software Developer (Frontend Focus)',
       period: 'Mar. 2023 – Present',
       location: 'Mohali, Punjab',
+      summary:
+        'Engineering high-performance, accessible React.js interfaces for mission-critical energy and grid management platforms.',
       highlights: [
         'Engineered and optimized React.js user interfaces, reducing page load and interaction response times by 20%.',
         'Enhanced search and filtering UX in React, improving search accuracy and result clarity by 30%.',
         'Structured predictable client-side state management, improving UI synchronization efficiency by 25%.',
         'Led frontend unit and integration testing to achieve 85% coverage and reduce production UI bugs by 40%.',
       ],
+      skills: ['React.js', 'JavaScript ES6+', 'HTML5', 'CSS3', 'State Management', 'UI Testing'],
     },
   ],
 
-  education: {
-    institution: 'TIMT (Kurukshetra University)',
-    degree: 'Master of Computer Applications (MCA)',
-    score: '75%',
-    period: 'Oct. 2021 – Sept. 2023',
-    location: 'Yamunanagar, Haryana',
-  },
+  education: [
+    {
+      institution: 'TIMT (Kurukshetra University)',
+      degree: 'Master of Computer Applications (MCA)',
+      score: '75%',
+      period: 'Oct. 2021 – Sept. 2023',
+      location: 'Yamunanagar, Haryana',
+      description:
+        'Focused on software engineering, web technologies, data structures, and database management systems.',
+    },
+  ],
 
-  certifications: ['Namaste React', 'Namaste JavaScript'],
+  certifications: [
+    {
+      title: 'Namaste React',
+      issuer: 'NamasteDev',
+      description: 'Deep dive into React internals, Fiber, reconciliation, hooks, and scalable frontend architecture.',
+    },
+    {
+      title: 'Namaste JavaScript',
+      issuer: 'NamasteDev',
+      description: 'Core JavaScript execution context, closures, event loop, promises, and asynchronous patterns.',
+    },
+  ],
 };

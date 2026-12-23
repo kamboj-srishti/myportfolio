@@ -1,54 +1,92 @@
-.layout {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: var(--space-6);
-  align-items: start;
+.timeline {
+  position: relative;
+  max-width: 920px;
+  margin-inline: auto;
+  padding-left: var(--space-10);
 }
 
-.jobCard,
-.infoCard {
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  width: 3px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-full);
+}
+
+.entry {
+  position: relative;
+  margin-bottom: var(--space-10);
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.node {
+  position: absolute;
+  top: 28px;
+  left: -36px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 12px rgba(130, 69, 236, 0.8);
+}
+
+.card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: var(--space-6);
+  padding: var(--space-6) var(--space-8);
+  box-shadow: var(--glow-card);
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
-.jobHeader {
+.card:hover {
+  transform: scale(1.015);
+}
+
+.cardHeader {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: var(--space-3);
-  margin-bottom: var(--space-5);
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-4);
 }
 
 .role {
   font-size: var(--text-xl);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .company {
   font-size: var(--text-sm);
-  color: var(--accent);
-  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: var(--space-1);
 }
 
 .period {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-full);
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.summary {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
 }
 
 .highlights {
   display: grid;
   gap: var(--space-3);
+  margin-bottom: var(--space-5);
 }
 
 .highlightItem {
@@ -60,61 +98,59 @@
 }
 
 .checkIcon {
-  color: var(--success);
+  color: var(--accent-light);
   margin-top: 2px;
   flex-shrink: 0;
 }
 
-.sidebar {
-  display: grid;
-  gap: var(--space-5);
+.skillsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
 }
 
-.infoHeading {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin-bottom: var(--space-3);
-}
-
-.degree {
-  font-size: var(--text-base);
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: var(--space-1);
-}
-
-.institution {
+.skillsLabel {
   font-size: var(--text-sm);
-  color: var(--text-secondary);
-  margin-bottom: var(--space-2);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-right: var(--space-1);
 }
 
-.meta {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-}
-
-.certList {
+.skillsList {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
 
-.certBadge {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  padding: 0.45rem 0.9rem;
+.skillChip {
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  padding: 0.3rem 0.85rem;
   border-radius: var(--radius-md);
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
 }
 
-@media (max-width: 860px) {
-  .layout {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: var(--space-8);
+  }
+
+  .timeline::before {
+    left: 10px;
+  }
+
+  .node {
+    left: -30px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .card {
+    padding: var(--space-5);
   }
 }

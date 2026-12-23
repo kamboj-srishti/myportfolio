@@ -1,46 +1,83 @@
 .footer {
-  border-top: 1px solid var(--border);
-  background-color: var(--bg-secondary);
-  padding-block: var(--space-10);
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 8, 31, 0.35) 0%,
+    rgba(5, 4, 20, 0.96) 100%
+  );
+  padding-block: var(--space-5);
+}
+
+.topBorder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(130, 69, 236, 0.55) 50%,
+    transparent 100%
+  );
 }
 
 .inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-6);
+  gap: var(--space-4);
 }
 
-.name {
+.brand {
+  font-size: var(--text-base);
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: var(--space-1);
+  white-space: nowrap;
 }
 
-.stackNote {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-}
-
-.links {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
-}
-
-.link {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--text-secondary);
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.link:hover {
+.bracket {
   color: var(--accent);
 }
 
 .copy {
   font-size: var(--text-xs);
   color: var(--text-muted);
+  text-align: center;
+}
+
+.socials {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.socialBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background-color: rgba(17, 24, 39, 0.75);
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.socialBtn:hover {
+  color: #ffffff;
+  border-color: var(--accent-light);
+  box-shadow: 0 0 14px rgba(130, 69, 236, 0.5);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 680px) {
+  .inner {
+    flex-direction: column;
+    text-align: center;
+  }
 }

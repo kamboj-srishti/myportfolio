@@ -20,20 +20,18 @@ export function ProjectsSection({ categories, projects }) {
       <div className="container">
         <SectionHeader
           titleId="projects-heading"
-          eyebrow="Selected Work"
-          title="Frontend Case Studies & Interactive Apps"
-          subtitle="Production interfaces engineered with clean React component hierarchies, semantic HTML5, and modular CSS3."
+          title="Projects"
+          subtitle="A showcase of the production interfaces and interactive applications I have engineered."
         />
 
-        <div className={styles.tabs} role="tablist" aria-label="Filter projects by category">
+        <div className={styles.tabs} role="group" aria-label="Filter projects by category">
           {categories.map((category) => {
             const isSelected = selectedCategory === category;
             return (
               <button
                 key={category}
                 type="button"
-                role="tab"
-                aria-selected={isSelected}
+                aria-pressed={isSelected}
                 className={`${styles.tab} ${isSelected ? styles.tabActive : ''}`}
                 onClick={() => setSelectedCategory(category)}
               >
@@ -69,7 +67,7 @@ export function ProjectsSection({ categories, projects }) {
                 className={styles.detailBtn}
                 onClick={() => setActiveProject(project)}
               >
-                <span>Inspect Frontend Architecture</span>
+                <span>Inspect Architecture</span>
                 <ArrowUpRightIcon />
               </button>
             </article>

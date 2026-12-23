@@ -1,60 +1,68 @@
+import { useState } from 'react';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
+import { CertificationsModal } from './components/sections/CertificationsModal';
 import { ContactSection } from './components/sections/ContactSection';
+import { EducationSection } from './components/sections/EducationSection';
 import { ExperienceSection } from './components/sections/ExperienceSection';
 import { HeroSection } from './components/sections/HeroSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
 import { SkillsSection } from './components/sections/SkillsSection';
 import { portfolioData } from './data/portfolioData';
 import { useScrollSpy } from './hooks/useScrollSpy';
-import { useTheme } from './hooks/useTheme';
+import { scrollToSection } from './utils/scrollToSection';
 
-const SECTION_IDS = ['hero', 'skills', 'projects', 'experience', 'contact'];
+const SECTION_IDS = ['about', 'skills', 'experience', 'projects', 'education', 'contact'];
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
   const activeSection = useScrollSpy(SECTION_IDS);
+  const [certsOpen, setCertsOpen] = useState(false);
 
   return (
-    <>
-      <a href="#main-content" className="skip-link">
-        Skip to main content
-      </a>
+    <div className="app-backdrop">
+      <div className="bg-grid-overlay" aria-hidden="true" />
+      <div className="bg-ambient-glow" aria-hidden="true" />
 
-      <Navbar
-        ownerName={portfolioData.owner.name}
-        activeSection={activeSection}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
+      <div className="app-content">
+        <button
+          type="button"
+          className="skip-link"
+          onClick={() => scrollToSection('main-content')}
+        >
+          Skip to main content
+        </button>
 
-      <main id="main-content">
-        <HeroSection
+        <Navbar
           owner={portfolioData.owner}
-          impactMetrics={portfolioData.impactMetrics}
-          frontendPillars={portfolioData.frontendPillars}
+          activeSection={activeSection}
+          onOpenCertifications={() => setCertsOpen(true)}
         />
 
-        <SkillsSection
-          categories={portfolioData.skillCategories}
-          skills={portfolioData.skills}
-        />
+        <main id="main-content">
+          <HeroSection owner={portfolioData.owner} />
 
-        <ProjectsSection
-          categories={portfolioData.projectCategories}
-          projects={portfolioData.projects}
-        />
+          <SkillsSection skillGroups={portfolioData.skillGroups} />
 
-        <ExperienceSection
-          experience={portfolioData.experience}
-          education={portfolioData.education}
+          <ExperienceSection experience={portfolioData.experience} />
+
+          <ProjectsSection
+            categories={portfolioData.projectCategories}
+            projects={portfolioData.projects}
+          />
+
+          <EducationSection education={portfolioData.education} />
+
+          <ContactSection owner={portfolioData.owner} />
+        </main>
+
+        <Footer owner={portfolioData.owner} />
+
+        <CertificationsModal
+          isOpen={certsOpen}
+          onClose={() => setCertsOpen(false)}
           certifications={portfolioData.certifications}
         />
-
-        <ContactSection owner={portfolioData.owner} />
-      </main>
-
-      <Footer owner={portfolioData.owner} />
-    </>
+      </div>
+    </div>
   );
 }

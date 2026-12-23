@@ -2,26 +2,23 @@ import { CheckIcon } from '../common/Icons';
 import { SectionHeader } from '../common/SectionHeader';
 import styles from './ExperienceSection.module.css';
 
-export function ExperienceSection({ experience, education, certifications }) {
+export function ExperienceSection({ experience }) {
   return (
-    <section
-      id="experience"
-      className="section section-alt"
-      aria-labelledby="experience-heading"
-    >
+    <section id="experience" className="section" aria-labelledby="experience-heading">
       <div className="container">
         <SectionHeader
           titleId="experience-heading"
-          eyebrow="Background"
-          title="Experience & Credentials"
-          subtitle="Delivering measurable frontend improvements in production enterprise environments."
+          title="Experience"
+          subtitle="A collection of my work experience and measurable frontend impact delivered in production enterprise environments."
         />
 
-        <div className={styles.layout}>
-          <div className={styles.timeline}>
-            {experience.map((job) => (
-              <article key={job.company} className={styles.jobCard}>
-                <div className={styles.jobHeader}>
+        <div className={styles.timeline}>
+          {experience.map((job) => (
+            <article key={job.company} className={styles.entry}>
+              <div className={styles.node} aria-hidden="true" />
+
+              <div className={styles.card}>
+                <div className={styles.cardHeader}>
                   <div>
                     <h3 className={styles.role}>{job.role}</h3>
                     <p className={styles.company}>
@@ -30,6 +27,8 @@ export function ExperienceSection({ experience, education, certifications }) {
                   </div>
                   <span className={styles.period}>{job.period}</span>
                 </div>
+
+                {job.summary && <p className={styles.summary}>{job.summary}</p>}
 
                 <ul className={styles.highlights}>
                   {job.highlights.map((item) => (
@@ -41,31 +40,22 @@ export function ExperienceSection({ experience, education, certifications }) {
                     </li>
                   ))}
                 </ul>
-              </article>
-            ))}
-          </div>
 
-          <aside className={styles.sidebar}>
-            <div className={styles.infoCard}>
-              <h3 className={styles.infoHeading}>Education</h3>
-              <p className={styles.degree}>{education.degree}</p>
-              <p className={styles.institution}>{education.institution}</p>
-              <p className={styles.meta}>
-                {education.period} · {education.location} · Score: {education.score}
-              </p>
-            </div>
-
-            <div className={styles.infoCard}>
-              <h3 className={styles.infoHeading}>Frontend Certifications</h3>
-              <ul className={styles.certList}>
-                {certifications.map((cert) => (
-                  <li key={cert} className={styles.certBadge}>
-                    {cert}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
+                {job.skills && (
+                  <div className={styles.skillsWrap}>
+                    <span className={styles.skillsLabel}>Skills:</span>
+                    <ul className={styles.skillsList}>
+                      {job.skills.map((skill) => (
+                        <li key={skill} className={styles.skillChip}>
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
